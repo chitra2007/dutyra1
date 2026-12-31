@@ -56,18 +56,18 @@ fun DutyDetailScreen(
             )
 
             DetailSection(
-                heading = "Constitutional Text",
+                heading = "Constitutional Text (Article ${duty.clause})",
                 body = "\"${duty.constitutionalText}\"",
                 isItalic = true
             )
 
             DetailSection(
-                heading = "In Simple Words",
+                heading = "Meaning & Simple Explanation",
                 body = duty.simpleExplanation
             )
 
             DetailSection(
-                heading = "In Everyday Life",
+                heading = "Practical Example",
                 body = duty.realLifeExample
             )
 
@@ -75,6 +75,29 @@ fun DutyDetailScreen(
                 heading = "Historical Context",
                 body = duty.historicalNote
             )
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                )
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = "Key Takeaway",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "Practicing Article ${duty.clause} starts with small daily actions in your home, school, and community.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                }
+            }
 
             Button(
                 onClick = onToggleComplete,
