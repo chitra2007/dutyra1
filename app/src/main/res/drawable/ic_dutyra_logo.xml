@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Outer circular badge -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.14"
+        android:pathData="M60,8 A52,52 0 1,0 60,112 A52,52 0 1,0 60,8 Z" />
+
+    <!-- Shield body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,20 L92,32 V58 C92,78 78,94 60,101 C42,94 28,78 28,58 V32 L60,20 Z" />
+
+    <!-- Inner blue shield -->
+    <path
+        android:fillColor="#1A3A6E"
+        android:pathData="M60,26 L86,36 V57 C86,74 74,88 60,94 C46,88 34,74 34,57 V36 L60,26 Z" />
+
+    <!-- Open book / Constitution pages -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,46 C48,44 54,45 59,48 V72 C54,69 48,68 42,70 Z" />
+    <path
+        android:fillColor="#E3ECFA"
+        android:pathData="M78,46 C72,44 66,45 61,48 V72 C66,69 72,68 78,70 Z" />
+
+    <!-- Accent gold bar at top -->
+    <path
+        android:fillColor="#FFB74D"
+        android:pathData="M50,36 H70 V39 H50 Z" />
+</vector>
