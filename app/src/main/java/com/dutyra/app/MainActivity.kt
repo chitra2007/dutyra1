@@ -26,6 +26,7 @@ import com.dutyra.app.data.ProgressManager
 import com.dutyra.app.data.UserPreferences
 import com.dutyra.app.ui.screens.ChecklistScreen
 import com.dutyra.app.ui.screens.DutyDetailScreen
+import com.dutyra.app.ui.screens.HelpSupportScreen
 import com.dutyra.app.ui.screens.HomeScreen
 import com.dutyra.app.ui.screens.LessonsScreen
 import com.dutyra.app.ui.screens.LoginScreen
@@ -242,6 +243,11 @@ fun DutyraApp(
                     onBack = { navController.popBackStack() }
                 )
             }
+            composable("help") {
+                HelpSupportScreen(
+                    onBack = { navController.popBackStack() }
+                )
+            }
             composable("lessons") {
                 LessonsScreen(
                     lessons = LessonsRepository.lessons,
@@ -272,6 +278,11 @@ fun DutyraApp(
                     onBack = { navController.popBackStack() }
                 )
             }
+            composable("help") {
+                HelpSupportScreen(
+                    onBack = { navController.popBackStack() }
+                )
+            }
             composable("profile") {
                 var currentName by remember { mutableStateOf(userPreferences.getUserName()) }
                 ProfileScreen(
@@ -288,12 +299,20 @@ fun DutyraApp(
                         userPreferences.updateUserName(newName)
                         currentName = userPreferences.getUserName()
                     },
+                    onOpenHelp = {
+                        navController.navigate("help")
+                    },
                     onLogout = {
                         userPreferences.logout()
                         navController.navigate("login") {
                             popUpTo("home") { inclusive = true }
                         }
                     },
+                    onBack = { navController.popBackStack() }
+                )
+            }
+            composable("help") {
+                HelpSupportScreen(
                     onBack = { navController.popBackStack() }
                 )
             }

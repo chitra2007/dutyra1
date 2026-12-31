@@ -30,6 +30,7 @@ fun ProfileScreen(
     bestQuizScore: Int,
     totalQuizQuestions: Int,
     onUpdateName: (String) -> Unit,
+    onOpenHelp: () -> Unit = {},
     onLogout: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -134,6 +135,14 @@ fun ProfileScreen(
                 Icon(Icons.Default.Edit, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text("Edit Display Name")
+            }
+
+            OutlinedButton(
+                onClick = onOpenHelp,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Text("Help & Support")
             }
 
             Button(
