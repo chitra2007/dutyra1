@@ -168,6 +168,11 @@ fun DutyraApp(
                     completedIds = completedIds,
                     onDutyClick = { dutyId ->
                         navController.navigate("detail/$dutyId")
+                    },
+                    onStartQuiz = {
+                        navController.navigate("quiz") {
+                            popUpTo("home")
+                        }
                     }
                 )
             }
