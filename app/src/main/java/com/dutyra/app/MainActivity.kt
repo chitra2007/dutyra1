@@ -62,6 +62,7 @@ fun DutyraApp(
     val navController = rememberNavController()
     var completedIds by remember { mutableStateOf(progressManager.getCompletedDutyIds()) }
     var checklistIds by remember { mutableStateOf(progressManager.getCompletedChecklistIds()) }
+    var activityIds by remember { mutableStateOf(progressManager.getCompletedActivityIds()) }
     var bestQuizScore by remember { mutableIntStateOf(progressManager.getBestQuizScore()) }
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -199,6 +200,10 @@ fun DutyraApp(
                 HomeScreen(
                     duties = DutyRepository.duties,
                     completedIds = completedIds,
+                    completedActivityIds = activityIds,
+                    onToggleActivity = { id ->
+                        activityIds = progressManager.toggleActivityItem(id)
+                    },
                     onDutyClick = { dutyId ->
                         navController.navigate("detail/$dutyId")
                     },

@@ -41,13 +41,14 @@ private val dailyActivities = listOf(
 fun HomeScreen(
     duties: List<FundamentalDuty>,
     completedIds: Set<Int>,
+    completedActivityIds: Set<Int>,
+    onToggleActivity: (Int) -> Unit,
     onDutyClick: (Int) -> Unit,
     onStartQuiz: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var searchQuery by remember { mutableStateOf("") }
     var selectedCategory by remember { mutableStateOf<DutyCategory?>(null) }
-    var completedActivities by remember { mutableStateOf(setOf<Int>()) }
 
     val filteredDuties = remember(duties, searchQuery, selectedCategory) {
         duties.filter { duty ->
@@ -119,17 +120,11 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 dailyActivities.forEach { activity ->
-                    val done = completedActivities.contains(activity.id)
+                    val done = completedActivityIds.contains(activity.id)
                     Card(
                         modifier = Modifier
                             .width(210.dp)
-                            .clickable {
-                                completedActivities = if (done) {
-                                    completedActivities - activity.id
-                                } else {
-                                    completedActivities + activity.id
-                                }
-                            },
+                            .clickable { onToggleActivity(activity.id) },
                         shape = RoundedCornerShape(14.dp),
                         colors = CardDefaults.cardColors(
                             containerColor = if (done) IndiaGreen.copy(alpha = 0.14f)
