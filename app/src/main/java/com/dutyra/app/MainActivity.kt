@@ -21,6 +21,7 @@ import com.dutyra.app.data.ProgressManager
 import com.dutyra.app.ui.screens.DutyDetailScreen
 import com.dutyra.app.ui.screens.HomeScreen
 import com.dutyra.app.ui.screens.QuizScreen
+import com.dutyra.app.ui.screens.SplashScreen
 import com.dutyra.app.ui.theme.DutyraTheme
 
 class MainActivity : ComponentActivity() {
@@ -84,9 +85,18 @@ fun DutyraApp(progressManager: ProgressManager) {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = "home",
+            startDestination = "splash",
             modifier = Modifier.padding(innerPadding)
         ) {
+            composable("splash") {
+                SplashScreen(
+                    onSplashComplete = {
+                        navController.navigate("home") {
+                            popUpTo("splash") { inclusive = true }
+                        }
+                    }
+                )
+            }
             composable("home") {
                 HomeScreen(
                     duties = DutyRepository.duties,
