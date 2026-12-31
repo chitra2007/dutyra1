@@ -52,4 +52,20 @@ class ProgressManager(context: Context) {
         prefs.edit().putStringSet("daily_checklist", emptySet()).apply()
         return emptySet()
     }
+
+    fun getCompletedActivityIds(): Set<Int> {
+        val raw = prefs.getStringSet("daily_activities", emptySet()) ?: emptySet()
+        return raw.mapNotNull { it.toIntOrNull() }.toSet()
+    }
+
+    fun toggleActivityItem(activityId: Int): Set<Int> {
+        val current = getCompletedActivityIds().toMutableSet()
+        if (current.contains(activityId)) {
+            current.remove(activityId)
+        } else {
+            current.add(activityId)
+        }
+        prefs.edit().putStringSet("daily_activities", current.map { it.toString() }.toSet()).apply()
+        return current
+    }
 }
