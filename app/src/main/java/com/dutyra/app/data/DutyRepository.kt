@@ -186,6 +186,71 @@ object DutyRepository {
             ),
             correctIndex = 1,
             explanation = "The Swaran Singh Committee recommended adding Fundamental Duties, implemented via the 42nd Amendment Act, 1976."
+        ),
+        QuizQuestion(
+            id = 8,
+            dutyId = 2,
+            question = "Article 51A(b) asks citizens to cherish and follow the noble ideals of:",
+            options = listOf(
+                "Industrialization",
+                "Our national struggle for freedom",
+                "International trade",
+                "Space exploration"
+            ),
+            correctIndex = 1,
+            explanation = "Article 51A(b) inspires citizens to cherish and follow the noble ideals of India's freedom struggle."
+        ),
+        QuizQuestion(
+            id = 9,
+            dutyId = 3,
+            question = "Which three pillars does Article 51A(c) require citizens to uphold and protect?",
+            options = listOf(
+                "Wealth, power, and status",
+                "Sovereignty, unity, and integrity of India",
+                "Trade, commerce, and banking",
+                "Roads, bridges, and ports"
+            ),
+            correctIndex = 1,
+            explanation = "Article 51A(c) obligates citizens to uphold and protect the sovereignty, unity, and integrity of India."
+        ),
+        QuizQuestion(
+            id = 10,
+            dutyId = 4,
+            question = "Under Article 51A(d), when called upon to do so, citizens have a duty to:",
+            options = listOf(
+                "Defend the country and render national service",
+                "Pay additional local taxes",
+                "Attend parliamentary sessions",
+                "Join a political party"
+            ),
+            correctIndex = 0,
+            explanation = "Article 51A(d) states it is the duty of every citizen to defend the country and render national service when called upon."
+        ),
+        QuizQuestion(
+            id = 11,
+            dutyId = 6,
+            question = "What does Article 51A(f) ask citizens to value and preserve?",
+            options = listOf(
+                "Private corporate assets",
+                "The rich heritage of our composite culture",
+                "Foreign currency reserves",
+                "Only regional languages"
+            ),
+            correctIndex = 1,
+            explanation = "Article 51A(f) calls on citizens to value and preserve the rich heritage of India's composite culture."
+        ),
+        QuizQuestion(
+            id = 12,
+            dutyId = 10,
+            question = "Article 51A(j) encourages citizens to strive towards excellence in:",
+            options = listOf(
+                "Sports only",
+                "All spheres of individual and collective activity",
+                "Government service only",
+                "Academic exams only"
+            ),
+            correctIndex = 1,
+            explanation = "Article 51A(j) urges citizens to strive towards excellence in all spheres of individual and collective activity."
         )
     )
 }
