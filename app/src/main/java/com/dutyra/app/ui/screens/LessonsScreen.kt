@@ -39,6 +39,8 @@ private val realLifeExamples = listOf(
 @Composable
 fun LessonsScreen(
     lessons: List<LearningLesson>,
+    completedLessonIds: Set<Int> = emptySet(),
+    onToggleLessonCompleted: (Int) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var expandedId by remember { mutableStateOf<Int?>(lessons.firstOrNull()?.id) }
@@ -112,6 +114,14 @@ fun LessonsScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(vertical = 2.dp)
                                 )
+                            }
+                            Spacer(modifier = Modifier.height(8.dp))
+                            val lessonDone = completedLessonIds.contains(lesson.id)
+                            OutlinedButton(
+                                onClick = { onToggleLessonCompleted(lesson.id) },
+                                shape = RoundedCornerShape(10.dp)
+                            ) {
+                                Text(if (lessonDone) "Completed ✓" else "Mark Lesson Complete")
                             }
                         }
                     }

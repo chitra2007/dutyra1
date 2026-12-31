@@ -61,6 +61,7 @@ fun DutyraApp(
 ) {
     val navController = rememberNavController()
     var completedIds by remember { mutableStateOf(progressManager.getCompletedDutyIds()) }
+    var completedLessonIds by remember { mutableStateOf(progressManager.getCompletedLessonIds()) }
     var checklistIds by remember { mutableStateOf(progressManager.getCompletedChecklistIds()) }
     var activityIds by remember { mutableStateOf(progressManager.getCompletedActivityIds()) }
     var bestQuizScore by remember { mutableIntStateOf(progressManager.getBestQuizScore()) }
@@ -231,7 +232,13 @@ fun DutyraApp(
                 )
             }
             composable("lessons") {
-                LessonsScreen(lessons = LessonsRepository.lessons)
+                LessonsScreen(
+                    lessons = LessonsRepository.lessons,
+                    completedLessonIds = completedLessonIds,
+                    onToggleLessonCompleted = { id ->
+                        completedLessonIds = progressManager.toggleLessonCompleted(id)
+                    }
+                )
             }
             composable("checklist") {
                 ChecklistScreen(
