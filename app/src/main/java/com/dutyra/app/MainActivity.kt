@@ -18,10 +18,12 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.dutyra.app.data.DutyRepository
 import com.dutyra.app.data.ProgressManager
+import com.dutyra.app.data.UserPreferences
 import com.dutyra.app.ui.screens.DutyDetailScreen
 import com.dutyra.app.ui.screens.HomeScreen
 import com.dutyra.app.ui.screens.OnboardingScreen
 import com.dutyra.app.ui.screens.QuizScreen
+import com.dutyra.app.ui.screens.RegistrationScreen
 import com.dutyra.app.ui.screens.SplashScreen
 import com.dutyra.app.ui.screens.WelcomeScreen
 import com.dutyra.app.ui.theme.DutyraTheme
@@ -30,10 +32,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val progressManager = ProgressManager(applicationContext)
+        val userPreferences = UserPreferences(applicationContext)
 
         setContent {
             DutyraTheme {
-                DutyraApp(progressManager = progressManager)
+                DutyraApp(
+                    progressManager = progressManager,
+                    userPreferences = userPreferences
+                )
             }
         }
     }
@@ -41,7 +47,10 @@ class MainActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DutyraApp(progressManager: ProgressManager) {
+fun DutyraApp(
+    progressManager: ProgressManager,
+    userPreferences: UserPreferences
+) {
     val navController = rememberNavController()
     var completedIds by remember { mutableStateOf(progressManager.getCompletedDutyIds()) }
     var bestQuizScore by remember { mutableIntStateOf(progressManager.getBestQuizScore()) }
@@ -111,8 +120,19 @@ fun DutyraApp(progressManager: ProgressManager) {
             composable("onboarding") {
                 OnboardingScreen(
                     onFinish = {
-                        navController.navigate("home") {
+                        val nextRoute = if (userPreferences.isRegistered()) "home" else "register"
+                        navController.navigate(nextRoute) {
                             popUpTo("onboarding") { inclusive = true }
+                        }
+                    }
+                )
+            }
+            composable("register") {
+                RegistrationScreen(
+                    onRegisterSuccess = { name, email, password ->
+                        userPreferences.registerUser(name, email, password)
+                        navController.navigate("home") {
+                            popUpTo("register") { inclusive = true }
                         }
                     }
                 )
