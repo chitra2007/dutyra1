@@ -43,4 +43,12 @@ class UserPreferences(context: Context) {
     fun getUserName(): String = prefs.getString("user_name", "") ?: ""
 
     fun getUserEmail(): String = prefs.getString("user_email", "") ?: ""
+
+    fun updateUserName(newName: String) {
+        prefs.edit().putString("user_name", newName.trim()).apply()
+    }
+
+    fun logout() {
+        prefs.edit().putBoolean("is_logged_in", false).apply()
+    }
 }
