@@ -22,6 +22,7 @@ fun QuizScreen(
 ) {
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOption by remember { mutableStateOf<Int?>(null) }
+    var selectedAnswers by remember { mutableStateOf(mapOf<Int, Int>()) }
     var score by remember { mutableIntStateOf(0) }
     var isFinished by remember { mutableStateOf(false) }
 
@@ -29,8 +30,8 @@ fun QuizScreen(
         Column(
             modifier = modifier
                 .fillMaxSize()
-                .padding(24.dp),
-            verticalArrangement = Arrangement.Center,
+                .verticalScroll(rememberScrollState())
+                .padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -38,29 +39,78 @@ fun QuizScreen(
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = "Your Score: $score / ${questions.size}",
                 style = MaterialTheme.typography.titleLarge,
                 color = IndiaGreen,
                 fontWeight = FontWeight.SemiBold
             )
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = "Best Score: ${maxOf(bestScore, score)} / ${questions.size}",
                 style = MaterialTheme.typography.bodyMedium
             )
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(16.dp))
             Button(
                 onClick = {
                     currentIndex = 0
                     selectedOption = null
+                    selectedAnswers = emptyMap()
                     score = 0
                     isFinished = false
                 },
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Text("Retake Quiz")
+            }
+            Spacer(modifier = Modifier.height(20.dp))
+            Text(
+                text = "Answer Review & Explanations",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            questions.forEachIndexed { idx, q ->
+                val userChoice = selectedAnswers[idx]
+                val isCorrect = userChoice == q.correctIndex
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 6.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (isCorrect) IndiaGreen.copy(alpha = 0.1f)
+                        else MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f)
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            text = "Q${idx + 1}. ${q.question}",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = "Your Answer: ${userChoice?.let { q.options[it] } ?: "None"}",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        Text(
+                            text = "Correct Answer: ${q.options[q.correctIndex]}",
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.Bold,
+                            color = IndiaGreen
+                        )
+                        Text(
+                            text = q.explanation,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
             }
         }
         return
@@ -109,6 +159,7 @@ fun QuizScreen(
                 onClick = {
                     if (!hasAnswered) {
                         selectedOption = index
+                        selectedAnswers = selectedAnswers + (currentIndex to index)
                         if (index == question.correctIndex) {
                             score++
                         }
