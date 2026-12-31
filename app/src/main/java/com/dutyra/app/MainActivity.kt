@@ -1,0 +1,127 @@
+package com.dutyra.app
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Quiz
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.dutyra.app.data.DutyRepository
+import com.dutyra.app.data.ProgressManager
+import com.dutyra.app.ui.screens.DutyDetailScreen
+import com.dutyra.app.ui.screens.HomeScreen
+import com.dutyra.app.ui.screens.QuizScreen
+import com.dutyra.app.ui.theme.DutyraTheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val progressManager = ProgressManager(applicationContext)
+
+        setContent {
+            DutyraTheme {
+                DutyraApp(progressManager = progressManager)
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DutyraApp(progressManager: ProgressManager) {
+    val navController = rememberNavController()
+    var completedIds by remember { mutableStateOf(progressManager.getCompletedDutyIds()) }
+    var bestQuizScore by remember { mutableIntStateOf(progressManager.getBestQuizScore()) }
+
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+    val showBottomBar = currentRoute == "home" || currentRoute == "quiz"
+
+    Scaffold(
+        topBar = {
+            if (showBottomBar) {
+                TopAppBar(
+                    title = { Text("Dutyra") }
+                )
+            }
+        },
+        bottomBar = {
+            if (showBottomBar) {
+                NavigationBar {
+                    NavigationBarItem(
+                        selected = currentRoute == "home",
+                        onClick = {
+                            navController.navigate("home") {
+                                popUpTo("home") { inclusive = true }
+                            }
+                        },
+                        icon = { Icon(Icons.Default.MenuBook, contentDescription = "Learn") },
+                        label = { Text("Learn") }
+                    )
+                    NavigationBarItem(
+                        selected = currentRoute == "quiz",
+                        onClick = {
+                            navController.navigate("quiz") {
+                                popUpTo("home")
+                            }
+                        },
+                        icon = { Icon(Icons.Default.Quiz, contentDescription = "Quiz") },
+                        label = { Text("Quiz") }
+                    )
+                }
+            }
+        }
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = "home",
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            composable("home") {
+                HomeScreen(
+                    duties = DutyRepository.duties,
+                    completedIds = completedIds,
+                    onDutyClick = { dutyId ->
+                        navController.navigate("detail/$dutyId")
+                    }
+                )
+            }
+            composable(
+                route = "detail/{dutyId}",
+                arguments = listOf(navArgument("dutyId") { type = NavType.IntType })
+            ) { backStackEntry ->
+                val dutyId = backStackEntry.arguments?.getInt("dutyId") ?: 1
+                val duty = DutyRepository.duties.firstOrNull { it.id == dutyId }
+                    ?: DutyRepository.duties.first()
+                DutyDetailScreen(
+                    duty = duty,
+                    isCompleted = completedIds.contains(duty.id),
+                    onToggleComplete = {
+                        completedIds = progressManager.toggleDutyCompleted(duty.id)
+                    },
+                    onBack = { navController.popBackStack() }
+                )
+            }
+            composable("quiz") {
+                QuizScreen(
+                    questions = DutyRepository.quizQuestions,
+                    bestScore = bestQuizScore,
+                    onQuizFinished = { score ->
+                        progressManager.saveQuizScore(score)
+                        bestQuizScore = progressManager.getBestQuizScore()
+                    }
+                )
+            }
+        }
+    }
+}
