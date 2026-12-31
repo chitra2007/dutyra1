@@ -18,6 +18,30 @@ import androidx.compose.ui.unit.dp
 import com.dutyra.app.data.FundamentalDuty
 import com.dutyra.app.data.LearningLesson
 
+private data class EducationalFact(
+    val id: Int,
+    val title: String,
+    val detail: String
+)
+
+private val educationalFacts = listOf(
+    EducationalFact(
+        1,
+        "Part IVA • Article 51A",
+        "Fundamental Duties are listed in Part IVA of the Constitution of India under Article 51A."
+    ),
+    EducationalFact(
+        2,
+        "42nd Constitutional Amendment (1976)",
+        "The original 10 Fundamental Duties were added in 1976 on the recommendation of the Swaran Singh Committee."
+    ),
+    EducationalFact(
+        3,
+        "86th Constitutional Amendment (2002)",
+        "Added the 11th Fundamental Duty, Article 51A(k), requiring parents/guardians to provide education for children aged 6–14."
+    )
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchScreen(
@@ -46,6 +70,14 @@ fun SearchScreen(
             lesson.title.contains(query, ignoreCase = true) ||
                 lesson.summary.contains(query, ignoreCase = true) ||
                 lesson.keyPoints.any { it.contains(query, ignoreCase = true) }
+        }
+    }
+
+    val matchingFacts = remember(query) {
+        if (query.isBlank()) educationalFacts
+        else educationalFacts.filter { fact ->
+            fact.title.contains(query, ignoreCase = true) ||
+                fact.detail.contains(query, ignoreCase = true)
         }
     }
 
@@ -149,12 +181,54 @@ fun SearchScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                            Spacer(modifier = Modifier.height(6.dp))
+                            lesson.keyPoints.firstOrNull()?.let { point ->
+                                Text(
+                                    text = "• $point",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
                         }
                     }
                 }
             }
 
-            if (matchingDuties.isEmpty() && matchingLessons.isEmpty()) {
+            if (matchingFacts.isNotEmpty()) {
+                item {
+                    Text(
+                        text = "Educational Information (${matchingFacts.size})",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                items(matchingFacts, key = { "fact_${it.id}" }) { fact ->
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+                        )
+                    ) {
+                        Column(modifier = Modifier.padding(14.dp)) {
+                            Text(
+                                text = fact.title,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = fact.detail,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (matchingDuties.isEmpty() && matchingLessons.isEmpty() && matchingFacts.isEmpty()) {
                 item {
                     Text(
                         text = "No duties or lessons matched \"$query\".",
