@@ -20,6 +20,7 @@ import com.dutyra.app.data.DutyRepository
 import com.dutyra.app.data.ProgressManager
 import com.dutyra.app.ui.screens.DutyDetailScreen
 import com.dutyra.app.ui.screens.HomeScreen
+import com.dutyra.app.ui.screens.OnboardingScreen
 import com.dutyra.app.ui.screens.QuizScreen
 import com.dutyra.app.ui.screens.SplashScreen
 import com.dutyra.app.ui.screens.WelcomeScreen
@@ -101,8 +102,17 @@ fun DutyraApp(progressManager: ProgressManager) {
             composable("welcome") {
                 WelcomeScreen(
                     onGetStarted = {
-                        navController.navigate("home") {
+                        navController.navigate("onboarding") {
                             popUpTo("welcome") { inclusive = true }
+                        }
+                    }
+                )
+            }
+            composable("onboarding") {
+                OnboardingScreen(
+                    onFinish = {
+                        navController.navigate("home") {
+                            popUpTo("onboarding") { inclusive = true }
                         }
                     }
                 )
