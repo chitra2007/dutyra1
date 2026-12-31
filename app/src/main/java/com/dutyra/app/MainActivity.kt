@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -28,6 +29,7 @@ import com.dutyra.app.ui.screens.LoginScreen
 import com.dutyra.app.ui.screens.OnboardingScreen
 import com.dutyra.app.ui.screens.QuizScreen
 import com.dutyra.app.ui.screens.RegistrationScreen
+import com.dutyra.app.ui.screens.SearchScreen
 import com.dutyra.app.ui.screens.SplashScreen
 import com.dutyra.app.ui.screens.WelcomeScreen
 import com.dutyra.app.ui.theme.DutyraTheme
@@ -67,7 +69,12 @@ fun DutyraApp(
         topBar = {
             if (showBottomBar) {
                 TopAppBar(
-                    title = { Text("Dutyra") }
+                    title = { Text("Dutyra") },
+                    actions = {
+                        IconButton(onClick = { navController.navigate("search") }) {
+                            Icon(Icons.Default.Search, contentDescription = "Search")
+                        }
+                    }
                 )
             }
         },
@@ -207,6 +214,16 @@ fun DutyraApp(
             }
             composable("lessons") {
                 LessonsScreen(lessons = LessonsRepository.lessons)
+            }
+            composable("search") {
+                SearchScreen(
+                    duties = DutyRepository.duties,
+                    lessons = LessonsRepository.lessons,
+                    onDutyClick = { dutyId ->
+                        navController.navigate("detail/$dutyId")
+                    },
+                    onBack = { navController.popBackStack() }
+                )
             }
             composable("quiz") {
                 QuizScreen(
