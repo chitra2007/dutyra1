@@ -41,6 +41,7 @@ private val dailyActivities = listOf(
 fun HomeScreen(
     duties: List<FundamentalDuty>,
     completedIds: Set<Int>,
+    savedDutyIds: Set<Int> = emptySet(),
     completedActivityIds: Set<Int>,
     onToggleActivity: (Int) -> Unit,
     onDutyClick: (Int) -> Unit,
@@ -49,15 +50,17 @@ fun HomeScreen(
 ) {
     var searchQuery by remember { mutableStateOf("") }
     var selectedCategory by remember { mutableStateOf<DutyCategory?>(null) }
+    var showSavedOnly by remember { mutableStateOf(false) }
 
-    val filteredDuties = remember(duties, searchQuery, selectedCategory) {
+    val filteredDuties = remember(duties, searchQuery, selectedCategory, showSavedOnly, savedDutyIds) {
         duties.filter { duty ->
+            val matchesSaved = !showSavedOnly || savedDutyIds.contains(duty.id)
             val matchesCategory = selectedCategory == null || duty.category == selectedCategory
             val matchesQuery = searchQuery.isBlank() ||
                 duty.title.contains(searchQuery, ignoreCase = true) ||
                 duty.clause.contains(searchQuery, ignoreCase = true) ||
                 duty.simpleExplanation.contains(searchQuery, ignoreCase = true)
-            matchesCategory && matchesQuery
+            matchesSaved && matchesCategory && matchesQuery
         }
     }
 
@@ -178,9 +181,17 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 FilterChip(
-                    selected = selectedCategory == null,
-                    onClick = { selectedCategory = null },
+                    selected = selectedCategory == null && !showSavedOnly,
+                    onClick = {
+                        selectedCategory = null
+                        showSavedOnly = false
+                    },
                     label = { Text("All (11)") }
+                )
+                FilterChip(
+                    selected = showSavedOnly,
+                    onClick = { showSavedOnly = !showSavedOnly },
+                    label = { Text("Saved (${savedDutyIds.size})") }
                 )
                 DutyCategory.entries.forEach { category ->
                     FilterChip(
@@ -214,9 +225,17 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 FilterChip(
-                    selected = selectedCategory == null,
-                    onClick = { selectedCategory = null },
+                    selected = selectedCategory == null && !showSavedOnly,
+                    onClick = {
+                        selectedCategory = null
+                        showSavedOnly = false
+                    },
                     label = { Text("All (11)") }
+                )
+                FilterChip(
+                    selected = showSavedOnly,
+                    onClick = { showSavedOnly = !showSavedOnly },
+                    label = { Text("Saved (${savedDutyIds.size})") }
                 )
                 DutyCategory.entries.forEach { category ->
                     FilterChip(

@@ -6,7 +6,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -21,6 +23,8 @@ import com.dutyra.app.ui.theme.IndiaGreen
 fun DutyDetailScreen(
     duty: FundamentalDuty,
     isCompleted: Boolean,
+    isSaved: Boolean = false,
+    onToggleSave: () -> Unit = {},
     onToggleComplete: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -31,6 +35,14 @@ fun DutyDetailScreen(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                },
+                actions = {
+                    IconButton(onClick = onToggleSave) {
+                        Icon(
+                            imageVector = if (isSaved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                            contentDescription = if (isSaved) "Remove bookmark" else "Bookmark duty"
+                        )
                     }
                 }
             )

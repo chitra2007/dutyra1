@@ -61,6 +61,7 @@ fun DutyraApp(
 ) {
     val navController = rememberNavController()
     var completedIds by remember { mutableStateOf(progressManager.getCompletedDutyIds()) }
+    var savedDutyIds by remember { mutableStateOf(progressManager.getSavedDutyIds()) }
     var completedLessonIds by remember { mutableStateOf(progressManager.getCompletedLessonIds()) }
     var checklistIds by remember { mutableStateOf(progressManager.getCompletedChecklistIds()) }
     var activityIds by remember { mutableStateOf(progressManager.getCompletedActivityIds()) }
@@ -201,6 +202,7 @@ fun DutyraApp(
                 HomeScreen(
                     duties = DutyRepository.duties,
                     completedIds = completedIds,
+                    savedDutyIds = savedDutyIds,
                     completedActivityIds = activityIds,
                     onToggleActivity = { id ->
                         activityIds = progressManager.toggleActivityItem(id)
@@ -225,6 +227,10 @@ fun DutyraApp(
                 DutyDetailScreen(
                     duty = duty,
                     isCompleted = completedIds.contains(duty.id),
+                    isSaved = savedDutyIds.contains(duty.id),
+                    onToggleSave = {
+                        savedDutyIds = progressManager.toggleSavedDuty(duty.id)
+                    },
                     onToggleComplete = {
                         completedIds = progressManager.toggleDutyCompleted(duty.id)
                     },
