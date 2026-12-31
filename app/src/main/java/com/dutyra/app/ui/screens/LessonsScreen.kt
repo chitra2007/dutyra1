@@ -20,6 +20,22 @@ import com.dutyra.app.data.LearningArticle
 import com.dutyra.app.data.LearningLesson
 import com.dutyra.app.data.LessonsRepository
 
+private data class RealLifeExampleItem(
+    val id: Int,
+    val clause: String,
+    val situation: String,
+    val action: String
+)
+
+private val realLifeExamples = listOf(
+    RealLifeExampleItem(1, "51A(a)", "At a cinema or public event", "Stand respectfully when the National Anthem plays."),
+    RealLifeExampleItem(2, "51A(e)", "In your neighbourhood", "Celebrate diverse festivals and speak out against gender bias."),
+    RealLifeExampleItem(3, "51A(g)", "At home & outdoors", "Turn off running taps, segregate waste, and avoid single-use plastic."),
+    RealLifeExampleItem(4, "51A(h)", "On social media", "Fact-check forwarded messages before sharing them."),
+    RealLifeExampleItem(5, "51A(i)", "While travelling", "Keep public buses, trains, and stations clean and damage-free."),
+    RealLifeExampleItem(6, "51A(k)", "In your community", "Encourage and support children aged 6–14 to attend school.")
+)
+
 @Composable
 fun LessonsScreen(
     lessons: List<LearningLesson>,
@@ -114,6 +130,47 @@ fun LessonsScreen(
 
         items(LessonsRepository.articles, key = { "article_${it.id}" }) { article ->
             ArticleCard(article = article)
+        }
+
+        item {
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "Real-Life Examples",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "Everyday situations where you can practice Article 51A.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        items(realLifeExamples, key = { "example_${it.id}" }) { example ->
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.4f)
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = "${example.clause} • ${example.situation}",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = example.action,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
         }
     }
 }
