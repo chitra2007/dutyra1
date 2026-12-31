@@ -55,4 +55,38 @@ object LessonsRepository {
             )
         )
     )
+
+    val articles: List<LearningArticle> = listOf(
+        LearningArticle(
+            id = 1,
+            title = "How Article 51A Became Part of Our Constitution",
+            category = "Constitutional History",
+            readTime = "3 min read",
+            intro = "When the Constitution of India came into effect in 1950, it listed Fundamental Rights—but not Fundamental Duties.",
+            paragraphs = listOf(
+                "In 1976, the Swaran Singh Committee recommended adding a dedicated chapter on Fundamental Duties so citizens would remember their responsibilities alongside their rights.",
+                "Through the 42nd Constitutional Amendment Act, 1976, Part IVA (Article 51A) was introduced with 10 Fundamental Duties. Later, the 86th Amendment Act, 2002 added the 11th duty on child education."
+            )
+        ),
+        LearningArticle(
+            id = 2,
+            title = "Why Scientific Temper Matters in Everyday Life",
+            category = "Critical Thinking",
+            readTime = "3 min read",
+            intro = "Article 51A(h) encourages every citizen to develop scientific temper, humanism, and the spirit of inquiry and reform.",
+            paragraphs = listOf(
+                "Scientific temper does not mean you have to be a scientist. It means asking questions, checking facts before believing rumours, and making decisions based on evidence.",
+                "Combined with humanism, it teaches us to use knowledge with empathy—improving public health, education, and social harmony."
+            )
+        )
+    )
 }
+
+data class LearningArticle(
+    val id: Int,
+    val title: String,
+    val category: String,
+    val readTime: String,
+    val intro: String,
+    val paragraphs: List<String>
+)
