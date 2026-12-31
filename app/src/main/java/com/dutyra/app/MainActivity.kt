@@ -21,6 +21,7 @@ import com.dutyra.app.data.ProgressManager
 import com.dutyra.app.data.UserPreferences
 import com.dutyra.app.ui.screens.DutyDetailScreen
 import com.dutyra.app.ui.screens.HomeScreen
+import com.dutyra.app.ui.screens.LoginScreen
 import com.dutyra.app.ui.screens.OnboardingScreen
 import com.dutyra.app.ui.screens.QuizScreen
 import com.dutyra.app.ui.screens.RegistrationScreen
@@ -120,9 +121,33 @@ fun DutyraApp(
             composable("onboarding") {
                 OnboardingScreen(
                     onFinish = {
-                        val nextRoute = if (userPreferences.isRegistered()) "home" else "register"
+                        val nextRoute = when {
+                            userPreferences.isLoggedIn() -> "home"
+                            userPreferences.isRegistered() -> "login"
+                            else -> "register"
+                        }
                         navController.navigate(nextRoute) {
                             popUpTo("onboarding") { inclusive = true }
+                        }
+                    }
+                )
+            }
+            composable("login") {
+                LoginScreen(
+                    onLoginAttempt = { email, password ->
+                        userPreferences.validateLogin(email, password)
+                    },
+                    onLoginSuccess = {
+                        navController.navigate("home") {
+                            popUpTo("login") { inclusive = true }
+                        }
+                    },
+                    onResetPassword = { email, newPassword ->
+                        userPreferences.resetPassword(email, newPassword)
+                    },
+                    onNavigateToRegister = {
+                        navController.navigate("register") {
+                            popUpTo("login") { inclusive = true }
                         }
                     }
                 )
