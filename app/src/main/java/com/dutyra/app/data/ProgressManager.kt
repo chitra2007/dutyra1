@@ -84,4 +84,20 @@ class ProgressManager(context: Context) {
         prefs.edit().putStringSet("completed_lessons", current.map { it.toString() }.toSet()).apply()
         return current
     }
+
+    fun getSavedDutyIds(): Set<Int> {
+        val raw = prefs.getStringSet("saved_duties", emptySet()) ?: emptySet()
+        return raw.mapNotNull { it.toIntOrNull() }.toSet()
+    }
+
+    fun toggleSavedDuty(dutyId: Int): Set<Int> {
+        val current = getSavedDutyIds().toMutableSet()
+        if (current.contains(dutyId)) {
+            current.remove(dutyId)
+        } else {
+            current.add(dutyId)
+        }
+        prefs.edit().putStringSet("saved_duties", current.map { it.toString() }.toSet()).apply()
+        return current
+    }
 }
