@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Quiz
+import androidx.compose.material.icons.filled.School
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -17,10 +18,12 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.dutyra.app.data.DutyRepository
+import com.dutyra.app.data.LessonsRepository
 import com.dutyra.app.data.ProgressManager
 import com.dutyra.app.data.UserPreferences
 import com.dutyra.app.ui.screens.DutyDetailScreen
 import com.dutyra.app.ui.screens.HomeScreen
+import com.dutyra.app.ui.screens.LessonsScreen
 import com.dutyra.app.ui.screens.LoginScreen
 import com.dutyra.app.ui.screens.OnboardingScreen
 import com.dutyra.app.ui.screens.QuizScreen
@@ -58,7 +61,7 @@ fun DutyraApp(
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
-    val showBottomBar = currentRoute == "home" || currentRoute == "quiz"
+    val showBottomBar = currentRoute == "home" || currentRoute == "lessons" || currentRoute == "quiz"
 
     Scaffold(
         topBar = {
@@ -79,7 +82,17 @@ fun DutyraApp(
                             }
                         },
                         icon = { Icon(Icons.Default.MenuBook, contentDescription = "Learn") },
-                        label = { Text("Learn") }
+                        label = { Text("Duties") }
+                    )
+                    NavigationBarItem(
+                        selected = currentRoute == "lessons",
+                        onClick = {
+                            navController.navigate("lessons") {
+                                popUpTo("home")
+                            }
+                        },
+                        icon = { Icon(Icons.Default.School, contentDescription = "Lessons") },
+                        label = { Text("Lessons") }
                     )
                     NavigationBarItem(
                         selected = currentRoute == "quiz",
@@ -191,6 +204,9 @@ fun DutyraApp(
                     },
                     onBack = { navController.popBackStack() }
                 )
+            }
+            composable("lessons") {
+                LessonsScreen(lessons = LessonsRepository.lessons)
             }
             composable("quiz") {
                 QuizScreen(
