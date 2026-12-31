@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.School
@@ -22,6 +23,7 @@ import com.dutyra.app.data.DutyRepository
 import com.dutyra.app.data.LessonsRepository
 import com.dutyra.app.data.ProgressManager
 import com.dutyra.app.data.UserPreferences
+import com.dutyra.app.ui.screens.ChecklistScreen
 import com.dutyra.app.ui.screens.DutyDetailScreen
 import com.dutyra.app.ui.screens.HomeScreen
 import com.dutyra.app.ui.screens.LessonsScreen
@@ -59,11 +61,12 @@ fun DutyraApp(
 ) {
     val navController = rememberNavController()
     var completedIds by remember { mutableStateOf(progressManager.getCompletedDutyIds()) }
+    var checklistIds by remember { mutableStateOf(progressManager.getCompletedChecklistIds()) }
     var bestQuizScore by remember { mutableIntStateOf(progressManager.getBestQuizScore()) }
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
-    val showBottomBar = currentRoute == "home" || currentRoute == "lessons" || currentRoute == "quiz"
+    val showBottomBar = currentRoute == "home" || currentRoute == "lessons" || currentRoute == "checklist" || currentRoute == "quiz"
 
     Scaffold(
         topBar = {
@@ -100,6 +103,16 @@ fun DutyraApp(
                         },
                         icon = { Icon(Icons.Default.School, contentDescription = "Lessons") },
                         label = { Text("Lessons") }
+                    )
+                    NavigationBarItem(
+                        selected = currentRoute == "checklist",
+                        onClick = {
+                            navController.navigate("checklist") {
+                                popUpTo("home")
+                            }
+                        },
+                        icon = { Icon(Icons.Default.Checklist, contentDescription = "Checklist") },
+                        label = { Text("Checklist") }
                     )
                     NavigationBarItem(
                         selected = currentRoute == "quiz",
@@ -214,6 +227,17 @@ fun DutyraApp(
             }
             composable("lessons") {
                 LessonsScreen(lessons = LessonsRepository.lessons)
+            }
+            composable("checklist") {
+                ChecklistScreen(
+                    completedIds = checklistIds,
+                    onToggleItem = { id ->
+                        checklistIds = progressManager.toggleChecklistItem(id)
+                    },
+                    onReset = {
+                        checklistIds = progressManager.resetChecklist()
+                    }
+                )
             }
             composable("search") {
                 SearchScreen(
