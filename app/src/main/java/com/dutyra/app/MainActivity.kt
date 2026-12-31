@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Search
@@ -29,6 +30,7 @@ import com.dutyra.app.ui.screens.HomeScreen
 import com.dutyra.app.ui.screens.LessonsScreen
 import com.dutyra.app.ui.screens.LoginScreen
 import com.dutyra.app.ui.screens.OnboardingScreen
+import com.dutyra.app.ui.screens.ProfileScreen
 import com.dutyra.app.ui.screens.QuizScreen
 import com.dutyra.app.ui.screens.RegistrationScreen
 import com.dutyra.app.ui.screens.SearchScreen
@@ -79,6 +81,9 @@ fun DutyraApp(
                     actions = {
                         IconButton(onClick = { navController.navigate("search") }) {
                             Icon(Icons.Default.Search, contentDescription = "Search")
+                        }
+                        IconButton(onClick = { navController.navigate("profile") }) {
+                            Icon(Icons.Default.Person, contentDescription = "Profile")
                         }
                     }
                 )
@@ -263,6 +268,31 @@ fun DutyraApp(
                     lessons = LessonsRepository.lessons,
                     onDutyClick = { dutyId ->
                         navController.navigate("detail/$dutyId")
+                    },
+                    onBack = { navController.popBackStack() }
+                )
+            }
+            composable("profile") {
+                var currentName by remember { mutableStateOf(userPreferences.getUserName()) }
+                ProfileScreen(
+                    userName = currentName,
+                    userEmail = userPreferences.getUserEmail(),
+                    dutiesLearned = completedIds.size,
+                    totalDuties = DutyRepository.duties.size,
+                    lessonsCompleted = completedLessonIds.size,
+                    totalLessons = LessonsRepository.lessons.size,
+                    savedDutiesCount = savedDutyIds.size,
+                    bestQuizScore = bestQuizScore,
+                    totalQuizQuestions = DutyRepository.quizQuestions.size,
+                    onUpdateName = { newName ->
+                        userPreferences.updateUserName(newName)
+                        currentName = userPreferences.getUserName()
+                    },
+                    onLogout = {
+                        userPreferences.logout()
+                        navController.navigate("login") {
+                            popUpTo("home") { inclusive = true }
+                        }
                     },
                     onBack = { navController.popBackStack() }
                 )
