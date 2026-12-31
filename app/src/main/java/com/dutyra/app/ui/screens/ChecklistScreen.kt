@@ -30,6 +30,13 @@ private val dailyChecklistItems = listOf(
     ChecklistItem(7, "51A(j)", "Strive for Excellence", "Give your best effort in your studies, work, or community.")
 )
 
+private val practicalActivities = listOf(
+    ChecklistItem(101, "51A(g)", "Plant a Native Sapling", "Plant and water a tree in your neighbourhood or school."),
+    ChecklistItem(102, "51A(k)", "Mentor a Younger Student", "Help a child aged 6–14 with reading or homework."),
+    ChecklistItem(103, "51A(i)", "Keep Transit Clean", "Carry your own waste until you find a bin on buses or trains."),
+    ChecklistItem(104, "51A(f)", "Explore Local Heritage", "Visit a local museum or monument and learn its history.")
+)
+
 @Composable
 fun ChecklistScreen(
     completedIds: Set<Int>,
@@ -115,6 +122,54 @@ fun ChecklistScreen(
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = item.subtitle,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+
+        item {
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "Real-Life Practical Activities",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        items(practicalActivities, key = { it.id }) { activity ->
+            val isChecked = completedIds.contains(activity.id)
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onToggleItem(activity.id) },
+                shape = RoundedCornerShape(14.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f)
+                )
+            ) {
+                Row(
+                    modifier = Modifier
+                        .padding(14.dp)
+                        .fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(
+                        checked = isChecked,
+                        onCheckedChange = { onToggleItem(activity.id) }
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "${activity.clause} • ${activity.title}",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = activity.subtitle,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
