@@ -22,6 +22,7 @@ import com.dutyra.app.ui.screens.DutyDetailScreen
 import com.dutyra.app.ui.screens.HomeScreen
 import com.dutyra.app.ui.screens.QuizScreen
 import com.dutyra.app.ui.screens.SplashScreen
+import com.dutyra.app.ui.screens.WelcomeScreen
 import com.dutyra.app.ui.theme.DutyraTheme
 
 class MainActivity : ComponentActivity() {
@@ -91,8 +92,17 @@ fun DutyraApp(progressManager: ProgressManager) {
             composable("splash") {
                 SplashScreen(
                     onSplashComplete = {
-                        navController.navigate("home") {
+                        navController.navigate("welcome") {
                             popUpTo("splash") { inclusive = true }
+                        }
+                    }
+                )
+            }
+            composable("welcome") {
+                WelcomeScreen(
+                    onGetStarted = {
+                        navController.navigate("home") {
+                            popUpTo("welcome") { inclusive = true }
                         }
                     }
                 )
