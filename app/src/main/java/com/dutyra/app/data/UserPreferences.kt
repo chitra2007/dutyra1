@@ -13,10 +13,32 @@ class UserPreferences(context: Context) {
             .putString("user_email", email.trim())
             .putString("user_password", password)
             .putBoolean("is_registered", true)
+            .putBoolean("is_logged_in", true)
             .apply()
     }
 
+    fun validateLogin(email: String, password: String): Boolean {
+        val savedEmail = prefs.getString("user_email", "") ?: ""
+        val savedPassword = prefs.getString("user_password", "") ?: ""
+        val valid = savedEmail.equals(email.trim(), ignoreCase = true) && savedPassword == password
+        if (valid) {
+            prefs.edit().putBoolean("is_logged_in", true).apply()
+        }
+        return valid
+    }
+
+    fun resetPassword(email: String, newPassword: String): Boolean {
+        val savedEmail = prefs.getString("user_email", "") ?: ""
+        if (!savedEmail.equals(email.trim(), ignoreCase = true)) {
+            return false
+        }
+        prefs.edit().putString("user_password", newPassword).apply()
+        return true
+    }
+
     fun isRegistered(): Boolean = prefs.getBoolean("is_registered", false)
+
+    fun isLoggedIn(): Boolean = prefs.getBoolean("is_logged_in", false)
 
     fun getUserName(): String = prefs.getString("user_name", "") ?: ""
 
